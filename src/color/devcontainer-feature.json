@@ -9,7 +9,8 @@
             "enum": [
                 "red",
                 "gold",
-                "green"
+                "green",
+                "purple"
             ],
             "default": "red",
             "description": "Choose your favorite color."

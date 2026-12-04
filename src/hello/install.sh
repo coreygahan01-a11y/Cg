@@ -3,7 +3,7 @@ set -e
 
 echo "Activating feature 'hello'"
 
-GREETING=${GREETING:-undefined}
+GREETING=${GREETING:-hey}
 echo "The provided greeting is: $GREETING"
 
 # The 'install.sh' entrypoint script is always executed as the root user.
