@@ -30,6 +30,33 @@ The web dev server proxies `/api/*` to the API, so everything is one origin.
 
 Submissions are appended to `/data/funnel.json` inside the `funnel-data` volume.
 
+## Deploying to Vercel
+
+The repository root is the Vercel project (leave **Root Directory** at the
+repository root — no dashboard build settings are needed, `vercel.json` carries
+them):
+
+| Setting | Value |
+| --- | --- |
+| Install command | `npm install` (installs `express` for the function) |
+| Build command | `npm --prefix sud-funnel/web ci && npm --prefix sud-funnel/web run build` |
+| Output directory | `sud-funnel/web/dist` |
+| Function | `api/index.js` → `sud-funnel/server/app.js`, served under `/api/*` |
+
+`api/index.js` re-exports the same Express app the compose stack runs, so the
+API contract is identical in both places. The router answers under both `/api`
+and the bare path, because Vercel's rewrite may hand the function either one.
+Site and API share an origin, so there is no CORS configuration.
+
+Deploy with `vercel` (CLI) or by connecting the repository in the Vercel
+dashboard; both read `vercel.json`.
+
+**Storage caveat:** serverless functions can only write to `/tmp`, which is
+ephemeral and per-instance. On Vercel, `DATA_DIR` therefore defaults to
+`/tmp/sud-funnel`, and submissions are lost between invocations. Connect a real
+store (Postgres, Supabase, Upstash) in `sud-funnel/server/app.js` before sending
+paid traffic there.
+
 ## Not wired up yet
 
 - **Payments:** paid digest subscriptions and toolkit orders are captured as
@@ -37,4 +64,4 @@ Submissions are appended to `/data/funnel.json` inside the `funnel-data` volume.
   Swap the "reserve" step for a real checkout (Stripe Payment Links or Checkout)
   before sending paid traffic.
 - **Email delivery:** nothing sends mail yet; reservations are stored, not emailed.
-- **Deployment:** no hosting target is configured in this repository.
+- **Persistent storage in production:** see the Vercel caveat above.
