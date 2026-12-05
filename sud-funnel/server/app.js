@@ -26,8 +26,12 @@ function text(value, max = 200) {
 async function readStore() {
   try {
     return JSON.parse(await fs.readFile(FILE, 'utf8'))
-  } catch {
-    return { subscribers: [], inquiries: [], orders: [] }
+  } catch (error) {
+    // Only a missing file means "no submissions yet". Anything else (corrupt
+    // JSON, permissions) must fail the request instead of starting empty and
+    // letting the next write overwrite real records.
+    if (error.code === 'ENOENT') return { subscribers: [], inquiries: [], orders: [] }
+    throw error
   }
 }
 
@@ -38,7 +42,11 @@ function update(mutate) {
     const store = await readStore()
     const result = mutate(store)
     await fs.mkdir(DATA_DIR, { recursive: true })
-    await fs.writeFile(FILE, JSON.stringify(store, null, 2))
+    // Write to a sibling file and rename, so an interrupted write can never
+    // leave truncated JSON in the live store.
+    const temp = `${FILE}.${process.pid}.tmp`
+    await fs.writeFile(temp, JSON.stringify(store, null, 2))
+    await fs.rename(temp, FILE)
     return result
   })
   queue = run.catch(() => {})
