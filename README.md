@@ -186,3 +186,20 @@ An example `devcontainer.json` can be found below.
     }
 }
 ```
+
+## Static site and responsive tests
+
+`site/index.html` is the "App Data Analysis Pro" landing page — one self-contained HTML file (inline CSS, no build step).
+
+Playwright tests in `e2e/responsive.spec.js` check that the four page sections — how it works, features, pricing, and FAQ — fit three mobile viewports (iPhone SE 320px, iPhone 13 390px, Pixel 5 393px) with no horizontal overflow and no element wider than the viewport.
+
+```bash
+# inside the Base44 sandbox: serves the page and runs the tests in the Playwright image
+docker compose --project-name app --project-directory "$BASE44_PROJECT_ROOT" \
+  -f "$BASE44_CONFIG_ROOT/docker-compose.base44.yml" --profile test run --rm e2e
+
+# or locally, with the page already served on http://localhost:3000
+npm install
+npx playwright install
+npm test
+```

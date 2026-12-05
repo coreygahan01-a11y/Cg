@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Paste or upload your app data and get clear stats, charts, and a ranked list of improvements — what to fix first, why it matters, and what to do next. Pro plan $39.99/month." />
+    <link rel="icon" href="data:," />
+    <title>App Data Analysis Pro — Turn Your App Data Into Improvements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --bg-soft: #f4f7f7;
+        --bg-card: #ffffff;
+        --ink: #101c1c;
+        --ink-2: #3d4f4e;
+        --ink-3: #647673;
+        --line: #dce6e4;
+        --line-strong: #c3d2cf;
+        --accent: #0b6e5d;
+        --accent-strong: #085446;
+        --accent-soft: #e3f2ee;
+        --accent-ink: #ffffff;
+        --btn-bg: #101c1c;
+        --btn-ink: #ffffff;
+        --crit: #b3372a;
+        --crit-bg: #fbeae7;
+        --high: #9a5b00;
+        --high-bg: #fdf0d7;
+        --med: #0b5e8a;
+        --med-bg: #e3f0f8;
+        --chart-line: #0b6e5d;
+        --chart-fill: rgba(11, 110, 93, 0.12);
+        --chart-grid: #e2ebe9;
+        --shadow: 0 24px 60px -24px rgba(16, 28, 28, 0.25);
+        --header-bg: rgba(255, 255, 255, 0.92);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c1212;
+          --bg-soft: #111a1a;
+          --bg-card: #131d1d;
+          --ink: #eef5f3;
+          --ink-2: #b9cbc7;
+          --ink-3: #8ba09b;
+          --line: #243433;
+          --line-strong: #334846;
+          --accent: #3ec9ae;
+          --accent-strong: #6fdcc6;
+          --accent-soft: #17332c;
+          --accent-ink: #06231c;
+          --btn-bg: #eef5f3;
+          --btn-ink: #0c1212;
+          --crit: #ff9a8a;
+          --crit-bg: #3a1f1b;
+          --high: #f2c169;
+          --high-bg: #38300f;
+          --med: #8ecdf2;
+          --med-bg: #16303f;
+          --chart-line: #3ec9ae;
+          --chart-fill: rgba(62, 201, 174, 0.14);
+          --chart-grid: #223130;
+          --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+          --header-bg: rgba(12, 18, 18, 0.92);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      a { color: var(--accent); }
+      img, svg { display: block; }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--header-bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-in {
+        display: flex; align-items: center; gap: 16px;
+        min-height: 60px;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+      .brand-mark {
+        width: 30px; height: 30px; border-radius: 8px;
+        background: var(--accent); color: var(--accent-ink);
+        display: grid; place-items: center; flex: none;
+      }
+      .brand .pro-tag {
+        font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600;
+        background: var(--accent-soft); color: var(--accent);
+        padding: 3px 8px; border-radius: 999px; letter-spacing: 0.04em;
+      }
+      nav.main { margin-left: auto; display: none; gap: 4px; }
+      nav.main a {
+        color: var(--ink-2); text-decoration: none; font-size: 14.5px; font-weight: 500;
+        padding: 10px 12px; border-radius: 8px; min-height: 40px; display: inline-flex; align-items: center;
+      }
+      nav.main a:hover { color: var(--ink); background: var(--bg-soft); }
+      .header-cta { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+      .btn-donate { background: var(--crit-bg); color: var(--crit); }
+      .btn-donate:hover { opacity: 0.85; }
+      .btn-donate svg { flex: none; }
+      @media (min-width: 760px) {
+        nav.main { display: flex; }
+        .header-cta { margin-left: 8px; }
+      }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 46px; padding: 12px 22px;
+        border-radius: 10px; border: 1px solid transparent;
+        font-family: inherit; font-size: 15.5px; font-weight: 600;
+        text-decoration: none; cursor: pointer; white-space: nowrap;
+      }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); }
+      .btn-primary:hover { background: var(--accent-strong); }
+      .btn-dark { background: var(--btn-bg); color: var(--btn-ink); }
+      .btn-dark:hover { opacity: 0.88; }
+      .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+      .btn-ghost:hover { background: var(--bg-soft); }
+      .btn-sm { min-height: 40px; padding: 8px 16px; font-size: 14.5px; border-radius: 9px; }
+      .btn-lg { min-height: 54px; padding: 15px 30px; font-size: 16.5px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 56px 0 64px; border-bottom: 1px solid var(--line); }
+      .hero-grid { display: grid; gap: 44px; align-items: center; }
+      @media (min-width: 940px) {
+        .hero { padding: 76px 0 84px; }
+        .hero-grid { grid-template-columns: 1fr 1.08fr; gap: 56px; }
+      }
+      .hero-eyebrow {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 500;
+        color: var(--accent); background: var(--accent-soft);
+        padding: 6px 12px; border-radius: 999px; margin-bottom: 20px;
+      }
+      .hero-eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+      h1 {
+        font-size: clamp(34px, 5.4vw, 52px); line-height: 1.08;
+        letter-spacing: -0.025em; font-weight: 700; margin: 0 0 18px;
+      }
+      h1 .hl { color: var(--accent); }
+      .subline { font-size: clamp(16.5px, 2vw, 19px); color: var(--ink-2); margin: 0 0 28px; max-width: 34em; }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .hero-note { margin-top: 16px; font-size: 13.5px; color: var(--ink-3); }
+      .hero-note .mono { font-size: 12.5px; }
+      .format-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+      .format-chip {
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 500;
+        border: 1px solid var(--line-strong); color: var(--ink-2);
+        padding: 6px 11px; border-radius: 7px; background: var(--bg-card);
+      }
+
+      /* App preview mock */
+      .preview {
+        background: var(--bg-card); border: 1px solid var(--line-strong);
+        border-radius: 16px; box-shadow: var(--shadow); overflow: hidden;
+      }
+      .preview-bar {
+        display: flex; align-items: center; gap: 8px;
+        padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--bg-soft);
+      }
+      .preview-bar .win-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--line-strong); }
+      .preview-file { margin-left: 8px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-2); }
+      .preview-example { margin-left: auto; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+      .preview-body { padding: 18px; }
+      .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+      .stat {
+        border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0;
+      }
+      .stat .k { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .stat .v { font-family: "IBM Plex Mono", monospace; font-size: clamp(16px, 2.4vw, 21px); font-weight: 600; margin-top: 2px; }
+      .stat .d { font-size: 12px; color: var(--accent); font-weight: 600; }
+      .stat .d.down { color: var(--crit); }
+      .chart-box { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 8px; margin-bottom: 16px; }
+      .chart-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+      .chart-head .t { font-size: 13px; font-weight: 600; }
+      .chart-head .s { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-3); }
+      .idea-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .idea-row {
+        display: flex; align-items: center; gap: 10px;
+        border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+      }
+      .idea-row .txt { min-width: 0; }
+      .idea-row .txt b { display: block; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .idea-row .txt span { display: block; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pill {
+        flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+        padding: 4px 8px; border-radius: 999px;
+      }
+      .pill-crit { background: var(--crit-bg); color: var(--crit); }
+      .pill-high { background: var(--high-bg); color: var(--high); }
+      .pill-med { background: var(--med-bg); color: var(--med); }
+      .idea-status { margin-left: auto; flex: none; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-3); }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 64px 0; }
+      section.block.alt { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .sec-head { max-width: 640px; margin-bottom: 36px; }
+      .sec-head h2 { font-size: clamp(26px, 3.6vw, 34px); letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 10px; }
+      .sec-head p { margin: 0; color: var(--ink-2); font-size: 16.5px; }
+
+      /* How it works */
+      .steps { display: grid; gap: 16px; }
+      @media (min-width: 820px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+      .step {
+        background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+      }
+      .step .num {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+        width: 34px; height: 34px; border-radius: 50%;
+        background: var(--accent); color: var(--accent-ink);
+        display: grid; place-items: center; margin-bottom: 14px;
+      }
+      .step h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.01em; }
+      .step p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+      /* Features */
+      .feat-grid { display: grid; gap: 16px; }
+      @media (min-width: 700px) { .feat-grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1020px) { .feat-grid { grid-template-columns: repeat(3, 1fr); } }
+      .feat {
+        background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+        display: flex; flex-direction: column; gap: 10px;
+      }
+      .feat .icon {
+        width: 40px; height: 40px; border-radius: 10px;
+        background: var(--accent-soft); color: var(--accent);
+        display: grid; place-items: center;
+      }
+      .feat h3 { margin: 0; font-size: 17px; letter-spacing: -0.01em; }
+      .feat p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+      .feat.wide { grid-column: 1 / -1; }
+      @media (min-width: 1020px) { .feat.wide { grid-column: span 2; } }
+      .cat-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
+      .cat-chips span {
+        font-size: 12.5px; font-weight: 500; color: var(--ink-2);
+        border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 10px;
+      }
+
+      /* Anatomy of an idea */
+      .anatomy {
+        background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 16px;
+        padding: 26px; display: grid; gap: 0;
+      }
+      @media (min-width: 860px) {
+        .anatomy { grid-template-columns: 1fr 1fr; }
+        .anatomy .a-left { padding-right: 28px; border-right: 1px solid var(--line); }
+        .anatomy .a-right { padding-left: 28px; }
+      }
+      .anatomy .a-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+      .anatomy h3 { margin: 0; font-size: 20px; letter-spacing: -0.015em; }
+      .anatomy .cat { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); }
+      .a-field { padding: 12px 0; border-top: 1px solid var(--line); }
+      .a-field:first-of-type { border-top: none; padding-top: 2px; }
+      .a-field .k { font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+      .a-field p { margin: 0; font-size: 15px; color: var(--ink-2); }
+      .a-right .a-field p { color: var(--ink); }
+      .status-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+      .status-row span {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px;
+        border: 1px solid var(--line-strong); border-radius: 7px; padding: 5px 9px; color: var(--ink-2);
+      }
+      .status-row span.on { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+      .anatomy-note { margin-top: 14px; font-size: 12.5px; color: var(--ink-3); }
+
+      /* Pricing */
+      .pricing-wrap { max-width: 560px; margin: 0 auto; }
+      .price-card {
+        background: var(--bg-card); border: 2px solid var(--accent); border-radius: 18px;
+        padding: 34px 30px; box-shadow: var(--shadow);
+      }
+      .price-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .price-name { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+      .price-badge {
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600;
+        background: var(--accent-soft); color: var(--accent); padding: 4px 10px; border-radius: 999px;
+      }
+      .price-amt { margin: 18px 0 4px; display: flex; align-items: baseline; gap: 6px; }
+      .price-amt .amt { font-size: 52px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+      .price-amt .per { font-size: 17px; color: var(--ink-2); font-weight: 500; }
+      .price-sub { color: var(--ink-2); font-size: 14.5px; margin: 0 0 22px; }
+      .price-list { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 11px; }
+      .price-list li { display: flex; gap: 10px; font-size: 15px; color: var(--ink); align-items: flex-start; }
+      .price-list svg { flex: none; margin-top: 3px; color: var(--accent); }
+      .price-card .btn { width: 100%; }
+      .price-actions { display: grid; gap: 10px; }
+      .final-ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+      .pay-row { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: center; }
+      .pay-row .lbl { font-size: 12.5px; color: var(--ink-3); width: 100%; text-align: center; margin-bottom: 2px; }
+      .pay-chip {
+        font-size: 13px; font-weight: 600; color: var(--ink-2);
+        border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 12px;
+        display: inline-flex; align-items: center; gap: 7px; min-height: 36px;
+      }
+      .price-fine { margin-top: 16px; text-align: center; font-size: 13px; color: var(--ink-3); }
+
+      /* FAQ */
+      .faq { max-width: 760px; }
+      .faq details { border-top: 1px solid var(--line); }
+      .faq details:last-child { border-bottom: 1px solid var(--line); }
+      .faq summary {
+        cursor: pointer; font-weight: 600; font-size: 16.5px; padding: 18px 4px; min-height: 48px;
+        display: flex; align-items: center; list-style: none;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: "+"; margin-left: auto; font-size: 22px; font-weight: 400; color: var(--accent); }
+      .faq details[open ] summary::after { content: "–"; }
+      .faq .a { padding: 0 4px 20px; color: var(--ink-2); font-size: 15.5px; max-width: 62ch; }
+      .faq .a p { margin: 0; }
+
+      /* Final CTA */
+      .final-cta { text-align: center; padding: 72px 0; }
+      .final-cta h2 { font-size: clamp(28px, 4.4vw, 40px); letter-spacing: -0.025em; margin: 0 0 12px; line-height: 1.12; }
+      .final-cta p { color: var(--ink-2); font-size: 17px; margin: 0 auto 28px; max-width: 36em; }
+
+      /* Footer */
+      footer.site { border-top: 1px solid var(--line); background: var(--bg-soft); padding: 36px 0 44px; }
+      .footer-in { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; justify-content: space-between; }
+      footer .f-brand { font-weight: 700; font-size: 15px; }
+      footer p { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-3); max-width: 52ch; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 4px; }
+      .footer-links a { color: var(--ink-2); text-decoration: none; font-size: 14px; padding: 8px 10px; min-height: 36px; display: inline-flex; align-items: center; border-radius: 7px; }
+      .footer-links a:hover { color: var(--ink); background: var(--bg-card); }
+      .secure-note {
+        display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+        font-size: 13.5px; color: var(--ink-2); font-weight: 500;
+      }
+      .secure-note svg { color: var(--accent); flex: none; }
+
+      /* Small screens: keep the header on one line */
+      @media (max-width: 640px) {
+        .header-in { gap: 10px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+        .header-cta { flex-wrap: wrap; justify-content: flex-end; }
+        .brand { font-size: 14.5px; white-space: nowrap; gap: 8px; }
+        .brand .pro-tag { display: none; }
+        .brand-mark { width: 27px; height: 27px; }
+        .header-cta .btn { font-size: 13px; padding: 8px 11px; min-height: 38px; }
+      }
+
+      /* Small screens: keep the preview mock fully inside its card */
+      @media (max-width: 560px) {
+        .preview-body { padding: 14px; }
+        .stat-row { gap: 8px; }
+        .stat { padding: 8px 9px; }
+        .stat .k { font-size: 10px; letter-spacing: 0.02em; white-space: normal; line-height: 1.3; }
+        .idea-row { gap: 8px; padding: 9px 10px; }
+        .idea-status { display: none; }
+        .preview-file { margin-left: 4px; }
+      }
+
+      /* Small screens: let long CTA labels wrap instead of forcing the page wider */
+      @media (max-width: 420px) {
+        .btn-lg { padding: 14px 18px; font-size: 15.5px; white-space: normal; text-align: center; }
+        .price-card { padding: 26px 20px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap header-in">
+        <a class="brand" href="#top" aria-label="App Data Analysis home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg>
+          </span>
+          App Data Analysis
+          <span class="pro-tag">PRO</span>
+        </a>
+        <nav class="main" aria-label="Page sections">
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="header-cta">
+          <a class="btn btn-donate btn-sm" href="https://cash.app/$cocoedward89" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Donate</a>
+          <a class="btn btn-primary btn-sm" href="https://cash.app/$cocoedward89/39.99" target="_blank" rel="noopener">Subscribe — $39.99/mo</a>
+          <a class="btn btn-dark btn-sm" href="https://buy.stripe.com/9B66oG74D6Ws52f3etgIo00" target="_blank" rel="noopener">Subscribe with card — $39.99/mo</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="hero-eyebrow"><span class="dot" aria-hidden="true"></span> App Data Analysis — Pro</span>
+            <h1>Turn Your App Data Into <span class="hl">Improvements</span></h1>
+            <p class="subline">Paste or upload your app data and get clear stats, charts, and a ranked list of improvements — what to fix first, why it matters, and what to do next.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary btn-lg" href="https://cash.app/$cocoedward89/39.99" target="_blank" rel="noopener">Subscribe to Pro — $39.99/mo</a>
+              <a class="btn btn-dark btn-lg" href="https://buy.stripe.com/9B66oG74D6Ws52f3etgIo00" target="_blank" rel="noopener">Subscribe with card — $39.99/mo</a>
+              <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+            </div>
+            <p class="hero-note">Pay two ways: by card through Stripe — billed automatically each month — or manually each month via Cash App to <strong>$CoCoedward89</strong>.</p>
+            <div class="format-row" aria-label="Supported data formats">
+              <span class="format-chip">.csv</span>
+              <span class="format-chip">.json</span>
+              <span class="format-chip">.tsv</span>
+              <span class="format-chip">Spreadsheet paste</span>
+            </div>
+          </div>
+
+          <!-- App preview -->
+          <div class="preview" role="img" aria-label="Illustrative preview of the App Data Analysis interface showing summary stats, a trend chart, and a ranked list of improvement ideas">
+            <div class="preview-bar" aria-hidden="true">
+              <span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span>
+              <span class="preview-file">app-data.csv</span>
+              <span class="preview-example">Example view</span>
+            </div>
+            <div class="preview-body" aria-hidden="true">
+              <div class="stat-row">
+                <div class="stat"><div class="k">Avg. session</div><div class="v">4m 12s</div><div class="d">Trend ↑</div></div>
+                <div class="stat"><div class="k">Conversion</div><div class="v">3.8%</div><div class="d down">Trend ↓</div></div>
+                <div class="stat"><div class="k">Missing data</div><div class="v">1.2%</div><div class="d">Low</div></div>
+              </div>
+              <div class="chart-box">
+                <div class="chart-head"><span class="t">Sessions — last 12 weeks</span><span class="s">trend</span></div>
+                <svg viewBox="0 0 320 96" width="100%" height="96" preserveAspectRatio="none" aria-hidden="true">
+                  <line x1="0" y1="24" x2="320" y2="24" stroke="var(--chart-grid)" stroke-width="1"/>
+                  <line x1="0" y1="48" x2="320" y2="48" stroke="var(--chart-grid)" stroke-width="1"/>
+                  <line x1="0" y1="72" x2="320" y2="72" stroke="var(--chart-grid)" stroke-width="1"/>
+                  <path d="M0,74 L29,68 L58,71 L87,58 L116,62 L145,50 L174,54 L203,40 L232,44 L261,30 L290,34 L320,20 L320,96 L0,96 Z" fill="var(--chart-fill)"/>
+                  <path d="M0,74 L29,68 L58,71 L87,58 L116,62 L145,50 L174,54 L203,40 L232,44 L261,30 L290,34 L320,20" fill="none" stroke="var(--chart-line)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="idea-list">
+                <div class="idea-row"><span class="pill pill-crit">Critical</span><div class="txt"><b>Checkout drop-off is climbing</b><span>Retention · Evidence from your numbers</span></div><span class="idea-status">open</span></div>
+                <div class="idea-row"><span class="pill pill-high">High</span><div class="txt"><b>Slowest screen is losing users</b><span>Performance · Concrete next step included</span></div><span class="idea-status">in progress</span></div>
+                <div class="idea-row"><span class="pill pill-med">Medium</span><div class="txt"><b>Fill gaps in event tracking</b><span>Data quality · Payoff &amp; effort rated</span></div><span class="idea-status">open</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOW IT WORKS -->
+      <section class="block" id="how">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>How it works</h2>
+            <p>Three steps, from raw data to a working list of fixes.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="num" aria-hidden="true">1</div>
+              <h3>Add your data</h3>
+              <p>Paste data copied from a spreadsheet, or upload a CSV, JSON, or TSV file. Dates, numbers, and categories are detected automatically.</p>
+            </div>
+            <div class="step">
+              <div class="num" aria-hidden="true">2</div>
+              <h3>See your numbers</h3>
+              <p>Get averages, medians, ranges, trends, missing-data rates, and correlations — plus charts for trends and category breakdowns.</p>
+            </div>
+            <div class="step">
+              <div class="num" aria-hidden="true">3</div>
+              <h3>Get ranked improvements and work the list</h3>
+              <p>Run “Analyze for improvements” to get ideas ranked critical to low. Track each one as open, in progress, done, or dismissed — and add your own.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="block alt" id="features">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>What it does</h2>
+            <p>Everything runs on the data you bring — no setup, no schema to define first.</p>
+          </div>
+          <div class="feat-grid">
+            <div class="feat">
+              <div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></div>
+              <h3>Bring data in any common format</h3>
+              <p>Works with CSV, JSON, and TSV files, or data copied straight from a spreadsheet and pasted in.</p>
+            </div>
+            <div class="feat">
+              <div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+              <h3>Automatic column detection</h3>
+              <p>Dates, numbers, and categories in your data are auto-detected, so you skip the manual setup and get straight to the numbers.</p>
+            </div>
+            <div class="feat">
+              <div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></div>
+              <h3>Real statistics, not just totals</h3>
+              <p>Averages, medians, ranges, trends, missing-data rates, and correlations are computed for your data automatically.</p>
+            </div>
+            <div class="feat">
+              <div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
+              <h3>Charts you can read at a glance</h3>
+              <p>Trends over time and category breakdowns are charted, so patterns and outliers are easy to spot.</p>
+            </div>
+            <div class="feat wide">
+              <div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m19.07 4.93-2.83 2.83"/><path d="M22 12h-4"/><path d="m19.07 19.07-2.83-2.83"/><path d="M12 22v-4"/><path d="m4.93 19.07 2.83-2.83"/><path d="M2 12h4"/><path d="m4.93 4.93 2.83 2.83"/></svg></div>
+              <h3>Ranked improvement ideas</h3>
+              <p>“Analyze for improvements” produces ideas ranked from critical to low across eight areas. Every idea comes with the evidence from your numbers, a concrete next step, the expected payoff, and the effort involved.</p>
+              <div class="cat-chips" aria-label="Improvement categories">
+                <span>Performance</span><span>Engagement</span><span>Retention</span><span>Monetization</span><span>UX</span><span>Growth</span><span>Data quality</span><span>Reliability</span>
+              </div>
+            </div>
+            <div class="feat">
+              <div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="m3 6 1 1 2-2"/><path d="m3 12 1 1 2-2"/><path d="m3 18 1 1 2-2"/></svg></div>
+              <h3>Work the list</h3>
+              <p>Track each idea as open, in progress, done, or dismissed — and add your own ideas alongside the generated ones.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANATOMY -->
+      <section class="block">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>What an improvement idea looks like</h2>
+            <p>Not a vague suggestion — each idea is a small brief you can act on immediately.</p>
+          </div>
+          <div class="anatomy">
+            <div class="a-left">
+              <div class="a-head">
+                <span class="pill pill-crit">Critical</span>
+                <span class="cat">Category: Retention</span>
+              </div>
+              <h3>A ranked idea, with receipts</h3>
+              <div class="a-field">
+                <div class="k">Evidence</div>
+                <p>The numbers in your data that surfaced the issue — so you can see exactly why the idea was flagged.</p>
+              </div>
+              <div class="a-field">
+                <div class="k">Next step</div>
+                <p>One concrete action to take, not a general recommendation to “improve retention.”</p>
+              </div>
+            </div>
+            <div class="a-right">
+              <div class="a-field">
+                <div class="k">Expected payoff</div>
+                <p>What improving this is expected to do for your app, stated up front.</p>
+              </div>
+              <div class="a-field">
+                <div class="k">Effort</div>
+                <p>How much work the fix is likely to take, so you can weigh payoff against effort before you start.</p>
+              </div>
+              <div class="a-field">
+                <div class="k">Status tracking</div>
+                <div class="status-row" aria-label="Idea statuses">
+                  <span class="on">Open</span><span>In progress</span><span>Done</span><span>Dismissed</span>
+                </div>
+                <p class="anatomy-note">Move each idea through the list as you work it — or dismiss it and move on.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section class="block alt" id="pricing">
+        <div class="wrap">
+          <div class="sec-head" style="text-align:center; margin-left:auto; margin-right:auto;">
+            <h2>Pricing</h2>
+            <p>One plan. Everything above, for one monthly price.</p>
+          </div>
+          <div class="pricing-wrap">
+            <div class="price-card">
+              <div class="price-top">
+                <span class="price-name">Pro plan</span>
+                <span class="price-badge">MONTHLY SUBSCRIPTION</span>
+              </div>
+              <div class="price-amt"><span class="amt">$39.99</span><span class="per">/month</span></div>
+              <p class="price-sub">Pay two ways: by card through Stripe — billed automatically each month — or send $39.99 manually each month via Cash App to <strong>$CoCoedward89</strong>.</p>
+              <ul class="price-list">
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Import CSV, JSON, TSV, or pasted spreadsheet data</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Auto-detected dates, numbers, and categories</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Averages, medians, ranges, trends, missing-data rates, and correlations</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Trend charts and category breakdowns</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ranked improvement ideas — critical to low — with evidence, next step, payoff, and effort</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Idea tracking: open, in progress, done, dismissed — plus your own ideas</li>
+              </ul>
+              <div class="price-actions">
+                <a class="btn btn-dark btn-lg" href="https://buy.stripe.com/9B66oG74D6Ws52f3etgIo00" target="_blank" rel="noopener">Subscribe with card — $39.99/mo</a>
+                <a class="btn btn-primary btn-lg" href="https://cash.app/$cocoedward89/39.99" target="_blank" rel="noopener">Subscribe to Pro — $39.99/mo</a>
+              </div>
+              <div class="pay-row">
+                <span class="lbl">Payment methods</span>
+                <span class="pay-chip">Card via Stripe — automatic billing</span>
+                <span class="pay-chip">Cash App — $CoCoedward89</span>
+              </div>
+              <p class="price-fine">Card checkout is through Stripe (also accepts Apple Pay and Cash App Pay) and opens in a new tab. Cash App payments are sent manually each month.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="block" id="faq">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Questions</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>What kind of data can I use?</summary>
+              <div class="a"><p>CSV, JSON, and TSV files, or data copied from a spreadsheet and pasted in. The app auto-detects dates, numbers, and categories in what you provide.</p></div>
+            </details>
+            <details>
+              <summary>What do the improvement ideas include?</summary>
+              <div class="a"><p>Each idea is ranked from critical to low and covers performance, engagement, retention, monetization, UX, growth, data quality, or reliability. It includes the evidence from your numbers, a concrete next step, the expected payoff, and the effort involved.</p></div>
+            </details>
+            <details>
+              <summary>How do I pay?</summary>
+              <div class="a"><p>Pro is $39.99/month and you can pay either way. Subscribe with card through Stripe — it bills automatically each month and also accepts Apple Pay and Cash App Pay (the checkout shows the merchant name Clarify). Or pay manually each month via Cash App: send $39.99 to $CoCoedward89.</p></div>
+            </details>
+            <details>
+              <summary>Can I track the ideas after I get them?</summary>
+              <div class="a"><p>Yes. Each idea can be marked open, in progress, done, or dismissed, and you can add your own ideas to the same list.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <div class="wrap final-cta">
+        <h2>Your data already knows<br />what to fix first.</h2>
+        <p>Subscribe to Pro and turn your next export into a ranked list of improvements — with the evidence, the next step, and the payoff for each one.</p>
+        <div class="final-ctas">
+          <a class="btn btn-dark btn-lg" href="https://buy.stripe.com/9B66oG74D6Ws52f3etgIo00" target="_blank" rel="noopener">Subscribe with card — $39.99/mo</a>
+          <a class="btn btn-primary btn-lg" href="https://cash.app/$cocoedward89/39.99" target="_blank" rel="noopener">Subscribe to Pro — $39.99/mo</a>
+        </div>
+        <p style="margin-top:22px; font-size:14.5px; color:var(--ink-3);">Also from Clarify: <a href="https://clarifyceg.com" target="_blank" rel="noopener">Clarity 2.0 — a private recovery &amp; habit journal</a></p>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="footer-in">
+          <div>
+            <div class="f-brand">App Data Analysis — Pro</div>
+            <p>Stats, charts, and ranked improvement ideas from your own app data.</p>
+            <span class="secure-note">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Pay by card through Stripe (automatic monthly billing) or manually via Cash App to $CoCoedward89 — Pro is $39.99/month.
+            </span>
+            <p style="margin-top:14px;">Also from Clarify: <a href="https://clarifyceg.com" target="_blank" rel="noopener">Clarity 2.0 — a private recovery &amp; habit journal</a></p>
+          </div>
+          <nav class="footer-links" aria-label="Footer">
+            <a href="#how">How it works</a>
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="https://cash.app/$cocoedward89/39.99" target="_blank" rel="noopener">Subscribe</a>
+            <a href="https://buy.stripe.com/9B66oG74D6Ws52f3etgIo00" target="_blank" rel="noopener">Subscribe with card</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
