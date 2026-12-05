@@ -1,0 +1,12 @@
+{
+  "name": "app-data-analysis-pro-site",
+  "private": true,
+  "description": "Static landing page for App Data Analysis Pro, plus Playwright responsive tests.",
+  "scripts": {
+    "test": "playwright test",
+    "test:responsive": "playwright test e2e/responsive.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  }
+}
