@@ -2,6 +2,7 @@
 set -e
 
 echo "Activating feature 'color'"
+FAVORITE=${FAVORITE:-red}
 echo "The provided favorite color is: ${FAVORITE}"
 
 
