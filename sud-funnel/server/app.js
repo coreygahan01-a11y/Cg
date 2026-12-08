@@ -138,6 +138,15 @@ app.use('/api', api)
 app.use('/', api)
 
 app.use((error, req, res, next) => {
+  if (error.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Send a valid JSON request.' })
+  }
+  if (error.type === 'entity.too.large') {
+    return res.status(413).json({ error: 'The request is too large.' })
+  }
+  if (error.type === 'charset.unsupported' || error.type === 'encoding.unsupported') {
+    return res.status(415).json({ error: 'Send JSON using a supported encoding.' })
+  }
   console.error('[error]', error.message)
   res.status(500).json({ error: 'Something went wrong on our side. Please try again.' })
 })
