@@ -4,5 +4,10 @@
   "description": "Vercel entry point: serves the sud-funnel Vite site and the Express API as a serverless function.",
   "dependencies": {
     "express": "4.21.2"
+  },
+  "scripts": {
+    "predev": "npm --prefix sud-funnel/web ci --no-audit --no-fund",
+    "dev": "node scripts/dev.cjs",
+    "build": "npm --prefix sud-funnel/web ci --no-audit --no-fund && npm --prefix sud-funnel/web run build"
   }
 }
