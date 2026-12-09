@@ -1,5 +1,3 @@
-import SubscribeForm from './SubscribeForm.jsx'
-
 const tiers = [
   {
     id: 'free',
@@ -75,10 +73,9 @@ export default function Digest() {
 
         <div className="signup-card">
           <div className="signup-copy">
-            <h3>Start with the free edition</h3>
-            <p>Upgrade any time — your free subscription carries over.</p>
+            <h3>Digest signup is off in this preview</h3>
+            <p>Plan descriptions and pricing are for review only.</p>
           </div>
-          <SubscribeForm />
         </div>
       </div>
     </section>

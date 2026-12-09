@@ -14,6 +14,7 @@ export default function App() {
     <>
       <Nav />
       <main>
+        <div role="status" style={{ padding: "12px 16px", background: "#e1f4fc", color: "#122e43", textAlign: "center", fontWeight: 600 }}>SUD Desk preview. No signups, inquiries, orders or payments are accepted here.</div>
         <Hero />
         <Tracks />
         <Digest />
@@ -25,11 +26,11 @@ export default function App() {
         <section className="cta-band">
           <div className="wrap cta-inner">
             <div>
-              <h2>Start with Monday’s issue.</h2>
-              <p>Free, plain-English, and the fastest way to judge whether this is for you.</p>
+              <h2>Explore the digest.</h2>
+              <p>Review the proposed digest plans without signing up.</p>
             </div>
             <a className="btn btn-primary" href="#digest">
-              Join the digest
+              See digest plans
             </a>
           </div>
         </section>

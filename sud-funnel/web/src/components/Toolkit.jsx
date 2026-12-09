@@ -1,6 +1,3 @@
-import { useState } from 'react'
-import OrderForm from './OrderForm.jsx'
-
 const products = [
   {
     id: 'checklist',
@@ -32,13 +29,6 @@ const products = [
 ]
 
 export default function Toolkit() {
-  const [product, setProduct] = useState('tracker')
-
-  function choose(id) {
-    setProduct(id)
-    document.getElementById('order-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  }
-
   return (
     <section className="section toolkit" id="toolkit">
       <div className="wrap">
@@ -65,14 +55,11 @@ export default function Toolkit() {
                   <li key={f}>{f}</li>
                 ))}
               </ul>
-              <button className="btn btn-primary btn-block" type="button" onClick={() => choose(p.id)}>
-                Reserve — {p.price}
-              </button>
             </article>
           ))}
         </div>
 
-        <OrderForm product={product} onProductChange={setProduct} />
+        <p>Toolkit orders are off in this preview. No charges or invoices are issued.</p>
       </div>
     </section>
   )
