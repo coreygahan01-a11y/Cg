@@ -1,0 +1,18 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Only the designated test project may build this configuration.
+# Production publishing is intentionally disallowed.
+[build]
+  base = "."
+  command = "test \"$SITE_ID\" = \"798e4b46-90b7-4530-995e-a3aa01b18c61\" && test \"$CONTEXT\" = \"branch-deploy\" && test \"$BRANCH\" = \"netlify-integration-test\" && npm run build"
+  publish = "sud-funnel/web/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Frontend-only preview: the existing Vercel API is not yet ported.
