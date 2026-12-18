@@ -13,6 +13,7 @@ const SERVICES = ['grant-review', 'protocol-teardown', 'retainer']
 const PRODUCTS = ['checklist', 'tracker']
 
 const app = express()
+app.disable('x-powered-by')
 const api = express.Router()
 
 app.use(express.json({ limit: '32kb' }))
@@ -73,7 +74,7 @@ api.post('/subscribe', async (req, res, next) => {
       return { id: record.id, plan }
     })
 
-    console.log(`[subscribe] ${email} → ${result.plan}`)
+    console.log('[subscribe] accepted')
     res.status(201).json({ ok: true, ...result })
   } catch (error) {
     next(error)
@@ -106,7 +107,7 @@ api.post('/inquiries', async (req, res, next) => {
     }
 
     await update((store) => store.inquiries.push(record))
-    console.log(`[inquiry] ${company} → ${service}`)
+    console.log('[inquiry] accepted')
     res.status(201).json({ ok: true, id: record.id })
   } catch (error) {
     next(error)
@@ -125,7 +126,7 @@ api.post('/orders', async (req, res, next) => {
 
     const record = { id: crypto.randomUUID(), name, email, product, createdAt: new Date().toISOString() }
     await update((store) => store.orders.push(record))
-    console.log(`[order] ${product} → ${email}`)
+    console.log('[order] accepted')
     res.status(201).json({ ok: true, id: record.id })
   } catch (error) {
     next(error)
@@ -138,8 +139,9 @@ app.use('/api', api)
 app.use('/', api)
 
 app.use((error, req, res, next) => {
-  console.error('[error]', error.message)
+  console.error('[error] submission failed')
   res.status(500).json({ error: 'Something went wrong on our side. Please try again.' })
 })
 
 module.exports = app
+

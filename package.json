@@ -3,6 +3,6 @@
   "private": true,
   "description": "Vercel entry point: serves the sud-funnel Vite site and the Express API as a serverless function.",
   "dependencies": {
-    "express": "4.21.2"
+    "express": "4.22.3"
   }
 }

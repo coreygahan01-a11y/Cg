@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm install",
+  "installCommand": "npm ci",
   "buildCommand": "npm --prefix sud-funnel/web ci && npm --prefix sud-funnel/web run build",
   "outputDirectory": "sud-funnel/web/dist",
   "functions": {
