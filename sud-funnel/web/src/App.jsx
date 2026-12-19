@@ -1,3 +1,4 @@
+import Phase2Test from './components/Phase2Test.jsx'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import Tracks from './components/Tracks.jsx'
@@ -14,7 +15,7 @@ export default function App() {
     <>
       <Nav />
       <main>
-        <div role="status" style={{ padding: "12px 16px", background: "#e1f4fc", color: "#122e43", textAlign: "center", fontWeight: 600 }}>SUD Desk preview. No signups, inquiries, orders or payments are accepted here.</div>
+        <div role="status" style={{ padding: "12px 16px", background: "#e1f4fc", color: "#122e43", textAlign: "center", fontWeight: 600 }}>SUD Desk preview. Public submissions and real payments are disabled.</div>
         <Hero />
         <Tracks />
         <Digest />
@@ -23,6 +24,7 @@ export default function App() {
         <Authority />
         <Topics />
         <FAQ />
+        <Phase2Test />
         <section className="cta-band">
           <div className="wrap cta-inner">
             <div>
