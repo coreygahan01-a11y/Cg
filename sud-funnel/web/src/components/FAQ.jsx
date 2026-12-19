@@ -5,7 +5,7 @@ const faqs = [
   },
   {
     q: 'Can I expense the subscription?',
-    a: 'Yes. Individual and Team plans can be invoiced to your organization — reply to your welcome email and we’ll issue an invoice with your billing details.',
+    a: 'No billing is available in this preview.',
   },
   {
     q: 'What do I actually receive from a B2B engagement?',

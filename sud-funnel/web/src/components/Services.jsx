@@ -1,4 +1,4 @@
-import InquiryForm, { services } from './InquiryForm.jsx'
+import { services } from './InquiryForm.jsx'
 
 export default function Services() {
   return (
@@ -40,7 +40,7 @@ export default function Services() {
             </div>
           </div>
 
-          <InquiryForm />
+          <div className="offer-note"><strong>Inquiries are off in this preview.</strong><p>No form data is collected.</p></div>
         </div>
       </div>
     </section>
