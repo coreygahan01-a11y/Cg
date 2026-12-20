@@ -20,6 +20,9 @@ export default function Footer() {
           <a href="#services">Services</a>
           <a href="#toolkit">Toolkit</a>
           <a href="#faq">FAQ</a>
+          <a href={`${import.meta.env.BASE_URL}Grand_Rapids_Fundraiser_Impact_Flyer.pdf`} download>
+            Download Grand Rapids fundraiser flyer (PDF)
+          </a>
         </nav>
       </div>
       <div className="wrap footer-fine">
