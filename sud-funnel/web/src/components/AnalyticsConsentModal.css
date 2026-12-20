@@ -1,0 +1,55 @@
+.cookie-settings-trigger {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.footer .cookie-settings-trigger {
+  color: #cbd5e1;
+}
+
+.cookie-settings-dialog {
+  width: min(28rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.cookie-settings-dialog::backdrop {
+  background: rgb(11 18 32 / 65%);
+}
+
+.cookie-settings-dialog p,
+.cookie-settings-dialog form {
+  margin-top: 0.75rem;
+}
+
+.cookie-settings-dialog .cookie-settings-trigger {
+  color: var(--muted);
+}
+
+.cookie-settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.cookie-settings-actions .btn {
+  flex: 1 1 auto;
+  border-color: var(--line);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.cookie-settings-actions .btn:hover {
+  border-color: var(--accent);
+}

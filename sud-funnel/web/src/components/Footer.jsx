@@ -1,3 +1,5 @@
+import AnalyticsConsentModal from './AnalyticsConsentModal.jsx'
+
 export default function Footer() {
   return (
     <footer className="footer">
@@ -28,6 +30,7 @@ export default function Footer() {
       <div className="wrap footer-fine">
         <span>© {new Date().getFullYear()} coreyEG589. All rights reserved.</span>
         <span>Educational content only — not medical or legal advice.</span>
+        <AnalyticsConsentModal />
       </div>
     </footer>
   )
