@@ -17,10 +17,10 @@ export default function Hero() {
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#digest">
-              Subscribe to the digest
+              Preview the digest
             </a>
             <a className="btn btn-ghost" href="#services">
-              Scope a B2B project
+              View B2B services
             </a>
           </div>
           <ul className="hero-proof">

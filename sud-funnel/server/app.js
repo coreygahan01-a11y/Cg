@@ -53,7 +53,13 @@ function update(mutate) {
   return run
 }
 
-api.get('/health', (req, res) => res.json({ ok: true }))
+api.get('/health', (req, res) => res.json({ ok: true, preview: true }))
+
+// Review branch only: do not capture submissions or create reservations.
+app.use((req, res, next) => {
+  if (req.method === 'POST') return res.status(503).json({ error: 'Submissions are disabled in this preview.' })
+  next()
+})
 
 api.post('/subscribe', async (req, res, next) => {
   try {
