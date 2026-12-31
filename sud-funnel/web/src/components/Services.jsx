@@ -1,6 +1,6 @@
-import { services } from './InquiryForm.jsx'
+import InquiryForm, { services } from './InquiryForm.jsx'
 
-export default function Services() {
+export default function Services({ capture }) {
   return (
     <section className="section services" id="services">
       <div className="wrap">
@@ -40,7 +40,10 @@ export default function Services() {
             </div>
           </div>
 
-          <div className="offer-note"><strong>Inquiries are off in this preview.</strong><p>No form data is collected.</p></div>
+          <InquiryForm
+            disabled={!capture?.enabled}
+            disabledMessage={capture?.loading ? '' : capture?.message}
+          />
         </div>
       </div>
     </section>

@@ -5,7 +5,7 @@ const faqs = [
   },
   {
     q: 'Can I expense the subscription?',
-    a: 'No billing is available in this preview.',
+    a: 'Not yet. Join the digest list and we will follow up about invoicing. No payment is taken on this page.',
   },
   {
     q: 'What do I actually receive from a B2B engagement?',

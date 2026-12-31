@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { post } from '../lib/api'
+import HoneypotField from './HoneypotField.jsx'
 
 export const services = [
   {
@@ -25,7 +26,7 @@ export const services = [
   },
 ]
 
-export default function InquiryForm() {
+export default function InquiryForm({ disabled, disabledMessage }) {
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -33,6 +34,7 @@ export default function InquiryForm() {
     service: 'grant-review',
     budget: '',
     details: '',
+    hp_leave_blank: '',
   })
   const [status, setStatus] = useState({ state: 'idle' })
 
@@ -42,11 +44,12 @@ export default function InquiryForm() {
 
   async function handleSubmit(event) {
     event.preventDefault()
+    if (disabled) return
     setStatus({ state: 'loading' })
     try {
       await post('/api/inquiries', form)
       setStatus({ state: 'done' })
-      setForm({ name: '', email: '', company: '', service: 'grant-review', budget: '', details: '' })
+      setForm({ name: '', email: '', company: '', service: 'grant-review', budget: '', details: '', hp_leave_blank: '' })
     } catch (error) {
       setStatus({ state: 'error', message: error.message })
     }
@@ -56,17 +59,19 @@ export default function InquiryForm() {
     <form className="form form-card" onSubmit={handleSubmit} id="inquiry-form" noValidate>
       <h3>Request a scoping call</h3>
       <p className="form-sub">Tell me what’s on the desk. You’ll hear back within one business day.</p>
+      <HoneypotField value={form.hp_leave_blank} onChange={(value) => update('hp_leave_blank', value)} />
 
       <div className="grid-2">
         <label className="field">
           <span className="field-label">Name</span>
-          <input required value={form.name} onChange={(e) => update('name', e.target.value)} placeholder="Jordan Reyes" />
+          <input required disabled={disabled} value={form.name} onChange={(e) => update('name', e.target.value)} placeholder="Jordan Reyes" />
         </label>
         <label className="field">
           <span className="field-label">Work email</span>
           <input
             type="email"
             required
+            disabled={disabled}
             value={form.email}
             onChange={(e) => update('email', e.target.value)}
             placeholder="you@clinic.com"
@@ -76,6 +81,7 @@ export default function InquiryForm() {
           <span className="field-label">Organization</span>
           <input
             required
+            disabled={disabled}
             value={form.company}
             onChange={(e) => update('company', e.target.value)}
             placeholder="Clinic, CRO or platform"
@@ -83,7 +89,7 @@ export default function InquiryForm() {
         </label>
         <label className="field">
           <span className="field-label">Service</span>
-          <select value={form.service} onChange={(e) => update('service', e.target.value)}>
+          <select disabled={disabled} value={form.service} onChange={(e) => update('service', e.target.value)}>
             {services.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name} — {s.price}
@@ -95,7 +101,7 @@ export default function InquiryForm() {
 
       <label className="field">
         <span className="field-label">Budget range</span>
-        <select value={form.budget} onChange={(e) => update('budget', e.target.value)}>
+        <select disabled={disabled} value={form.budget} onChange={(e) => update('budget', e.target.value)}>
           <option value="">Select a range</option>
           <option value="1.5k">$1.5k – $2.5k</option>
           <option value="5k">$5k / month retainer</option>
@@ -107,16 +113,22 @@ export default function InquiryForm() {
         <span className="field-label">What are you working on?</span>
         <textarea
           rows="4"
+          disabled={disabled}
           value={form.details}
           onChange={(e) => update('details', e.target.value)}
           placeholder="Grant narrative due in 3 weeks, 60-page protocol, DTx regulatory question…"
         />
       </label>
 
-      <button className="btn btn-primary btn-block" type="submit" disabled={status.state === 'loading'}>
+      <button className="btn btn-primary btn-block" type="submit" disabled={disabled || status.state === 'loading'}>
         {status.state === 'loading' ? 'Sending…' : 'Send request'}
       </button>
 
+      {disabled && disabledMessage && (
+        <p className="form-status err" role="status">
+          {disabledMessage}
+        </p>
+      )}
       {status.state === 'done' && (
         <p className="form-status ok" role="status">
           Request received — I’ll reply within one business day with next steps and a call link.

@@ -8,29 +8,36 @@ import Authority from './components/Authority.jsx'
 import Topics from './components/Topics.jsx'
 import FAQ from './components/FAQ.jsx'
 import Footer from './components/Footer.jsx'
+import { useLeadCapture } from './lib/leadCapture.js'
 
 export default function App() {
+  const capture = useLeadCapture()
+
   return (
     <>
       <Nav />
       <main>
-        <div role="status" style={{ padding: "12px 16px", background: "#e1f4fc", color: "#122e43", textAlign: "center", fontWeight: 600 }}>SUD Desk preview. No signups, inquiries, orders or payments are accepted here.</div>
+        {!capture.loading && !capture.enabled && (
+          <div role="status" className="capture-banner">
+            {capture.message}
+          </div>
+        )}
         <Hero />
         <Tracks />
-        <Digest />
-        <Services />
-        <Toolkit />
+        <Digest capture={capture} />
+        <Services capture={capture} />
+        <Toolkit capture={capture} />
         <Authority />
         <Topics />
         <FAQ />
         <section className="cta-band">
           <div className="wrap cta-inner">
             <div>
-              <h2>Explore the digest.</h2>
-              <p>Review the proposed digest plans without signing up.</p>
+              <h2>Start with Monday’s issue.</h2>
+              <p>Free, plain-English, and the fastest way to judge whether this is for you.</p>
             </div>
             <a className="btn btn-primary" href="#digest">
-              See digest plans
+              Join the digest
             </a>
           </div>
         </section>

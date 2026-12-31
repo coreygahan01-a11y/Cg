@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import OrderForm from './OrderForm.jsx'
+
 const products = [
   {
     id: 'checklist',
@@ -28,16 +31,23 @@ const products = [
   },
 ]
 
-export default function Toolkit() {
+export default function Toolkit({ capture }) {
+  const [product, setProduct] = useState('tracker')
+
+  function choose(id) {
+    setProduct(id)
+    document.getElementById('order-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
+
   return (
     <section className="section toolkit" id="toolkit">
       <div className="wrap">
         <div className="section-head">
           <p className="eyebrow">Track 03 · Digital toolkit</p>
-          <h2>Buy the system, skip the build</h2>
+          <h2>Join the waitlist for the system, skip the build</h2>
           <p className="section-sub">
             For independent clinics, research coordinators and compliance leads who need
-            structure now — not a six-week implementation.
+            structure now — not a six-week implementation. Checkout is not open yet.
           </p>
         </div>
 
@@ -55,11 +65,19 @@ export default function Toolkit() {
                   <li key={f}>{f}</li>
                 ))}
               </ul>
+              <button className="btn btn-primary btn-block" type="button" onClick={() => choose(p.id)}>
+                Join waitlist — {p.price}
+              </button>
             </article>
           ))}
         </div>
 
-        <p>Toolkit orders are off in this preview. No charges or invoices are issued.</p>
+        <OrderForm
+          product={product}
+          onProductChange={setProduct}
+          disabled={!capture?.enabled}
+          disabledMessage={capture?.loading ? '' : capture?.message}
+        />
       </div>
     </section>
   )
