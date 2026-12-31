@@ -16,7 +16,9 @@ const hits = new Map()
 const app = express()
 const api = express.Router()
 
-app.set('trust proxy', 1)
+// Trust the platform proxy only on Vercel. Locally, ignore caller-supplied
+// X-Forwarded-For so a client cannot pick its own rate-limit key.
+if (process.env.VERCEL) app.set('trust proxy', 1)
 app.use(express.json({ limit: '32kb' }))
 
 function text(value, max = 200) {
@@ -24,17 +26,27 @@ function text(value, max = 200) {
 }
 
 function clientIp(req) {
-  const forwarded = text(req.headers['x-forwarded-for'], 200)
-  if (forwarded) return forwarded.split(',')[0].trim()
   return req.ip || req.socket?.remoteAddress || 'unknown'
+}
+
+function pruneHits(now) {
+  for (const [key, stamps] of hits) {
+    const recent = stamps.filter((stamp) => now - stamp < RATE_LIMIT_WINDOW_MS)
+    if (recent.length === 0) hits.delete(key)
+    else hits.set(key, recent)
+  }
+}
+
+function resetRateLimit() {
+  hits.clear()
 }
 
 function rateLimit(req, res, next) {
   const now = Date.now()
+  pruneHits(now)
   const key = clientIp(req)
-  const recent = (hits.get(key) || []).filter((stamp) => now - stamp < RATE_LIMIT_WINDOW_MS)
+  const recent = hits.get(key) || []
   if (recent.length >= RATE_LIMIT_MAX) {
-    hits.set(key, recent)
     return res.status(429).json({ error: 'Too many requests. Please wait a few minutes and try again.' })
   }
   recent.push(now)
@@ -148,3 +160,4 @@ app.use((error, req, res, next) => {
 })
 
 module.exports = app
+module.exports.resetRateLimit = resetRateLimit

@@ -161,7 +161,9 @@ repo's root `vercel.json`, which currently builds the SUD site.
 
 - Server-side validation of emails, enums, and field lengths
 - Hidden honeypot field (`website`)
-- Per-IP rate limit: 8 POSTs per 10 minutes (in-memory, per serverless instance)
+- Per-IP rate limit: 8 POSTs per 10 minutes (in-memory, per serverless instance).
+  The limiter keys off the trusted client address. Caller-supplied
+  `X-Forwarded-For` is ignored unless the process is running on Vercel.
 
 ## Not wired up yet
 

@@ -7,6 +7,7 @@ process.env.SUD_FUNNEL_RATE_LIMIT_WINDOW_MS = '60000'
 const { describe, it, before, after, beforeEach } = require('node:test')
 const assert = require('node:assert/strict')
 const app = require('./app')
+const { resetRateLimit } = app
 const { resetMemoryStore, listMemoryRecords } = require('./store')
 
 let server
@@ -39,6 +40,7 @@ describe('sud-funnel lead capture API', () => {
 
   beforeEach(() => {
     resetMemoryStore()
+    resetRateLimit()
   })
 
   it('reports storage readiness on health', async () => {
@@ -150,17 +152,29 @@ describe('sud-funnel lead capture API', () => {
   })
 
   it('rate-limits repeated posts from the same client', async () => {
-    const ip = '198.51.100.20'
     let last
     for (let i = 0; i < 6; i += 1) {
       last = await request('/api/subscribe', {
         method: 'POST',
-        ip,
+        ip: `198.51.100.${20 + i}`,
         body: { email: `user${i}@clinic.com`, plan: 'free' },
       })
     }
     assert.equal(last.status, 429)
     assert.match(last.data.error, /too many/i)
+  })
+
+  it('does not let a spoofed X-Forwarded-For header bypass the rate limit', async () => {
+    let last
+    for (let i = 0; i < 6; i += 1) {
+      last = await request('/api/subscribe', {
+        method: 'POST',
+        ip: `203.0.113.${40 + i}`,
+        body: { email: `spoof${i}@clinic.com`, plan: 'free' },
+      })
+    }
+    assert.equal(last.status, 429)
+    assert.equal(listMemoryRecords('subscribers').length, 5)
   })
 })
 
