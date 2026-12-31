@@ -25,7 +25,7 @@ export default function Nav() {
           ))}
         </nav>
         <a className="btn btn-primary btn-sm" href="#digest">
-          View the digest
+          Join the digest
         </a>
       </div>
     </header>

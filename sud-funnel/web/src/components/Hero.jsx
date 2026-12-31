@@ -17,7 +17,7 @@ export default function Hero() {
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#digest">
-              Preview the digest
+              Join the digest
             </a>
             <a className="btn btn-ghost" href="#services">
               View B2B services

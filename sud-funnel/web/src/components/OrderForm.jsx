@@ -1,22 +1,24 @@
 import { useState } from 'react'
 import { post } from '../lib/api'
+import HoneypotField from './HoneypotField.jsx'
 
 const products = [
   { id: 'checklist', name: 'SUD Clinic Grant-Readiness & Compliance Checklist Pack', price: '$49' },
   { id: 'tracker', name: 'Automated SUD Trial & Policy Tracker', price: '$149' },
 ]
 
-export default function OrderForm({ product, onProductChange }) {
-  const [form, setForm] = useState({ name: '', email: '' })
+export default function OrderForm({ product, onProductChange, disabled, disabledMessage }) {
+  const [form, setForm] = useState({ name: '', email: '', website: '' })
   const [status, setStatus] = useState({ state: 'idle' })
 
   async function handleSubmit(event) {
     event.preventDefault()
+    if (disabled) return
     setStatus({ state: 'loading' })
     try {
       await post('/api/orders', { ...form, product })
       setStatus({ state: 'done' })
-      setForm({ name: '', email: '' })
+      setForm({ name: '', email: '', website: '' })
     } catch (error) {
       setStatus({ state: 'error', message: error.message })
     }
@@ -26,15 +28,16 @@ export default function OrderForm({ product, onProductChange }) {
 
   return (
     <form className="form form-card order-form" onSubmit={handleSubmit} id="order-form" noValidate>
-      <h3>Reserve your copy</h3>
+      <h3>Join the toolkit waitlist</h3>
       <p className="form-sub">
-        Card checkout is being finalized. Reserve now and a secure Stripe invoice lands in
-        your inbox within one business day.
+        Checkout is not open yet. Leave your name and email and we’ll write when the {selected.name} is
+        ready. No payment is taken.
       </p>
+      <HoneypotField value={form.website} onChange={(value) => setForm({ ...form, website: value })} />
 
       <label className="field">
         <span className="field-label">Product</span>
-        <select value={product} onChange={(e) => onProductChange(e.target.value)}>
+        <select disabled={disabled} value={product} onChange={(e) => onProductChange(e.target.value)}>
           {products.map((p) => (
             <option key={p.id} value={p.id}>
               {p.name} — {p.price}
@@ -46,13 +49,14 @@ export default function OrderForm({ product, onProductChange }) {
       <div className="grid-2">
         <label className="field">
           <span className="field-label">Name</span>
-          <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Jordan Reyes" />
+          <input required disabled={disabled} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Jordan Reyes" />
         </label>
         <label className="field">
-          <span className="field-label">Email for delivery</span>
+          <span className="field-label">Email</span>
           <input
             type="email"
             required
+            disabled={disabled}
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             placeholder="you@clinic.com"
@@ -60,13 +64,18 @@ export default function OrderForm({ product, onProductChange }) {
         </label>
       </div>
 
-      <button className="btn btn-primary btn-block" type="submit" disabled={status.state === 'loading'}>
-        {status.state === 'loading' ? 'Reserving…' : `Reserve — ${selected.price}`}
+      <button className="btn btn-primary btn-block" type="submit" disabled={disabled || status.state === 'loading'}>
+        {status.state === 'loading' ? 'Joining…' : `Join waitlist — ${selected.price}`}
       </button>
 
+      {disabled && disabledMessage && (
+        <p className="form-status err" role="status">
+          {disabledMessage}
+        </p>
+      )}
       {status.state === 'done' && (
         <p className="form-status ok" role="status">
-          Reserved. Check your inbox for the invoice link — files arrive the moment it clears.
+          You’re on the waitlist. We’ll email you when this toolkit is ready. No payment was taken.
         </p>
       )}
       {status.state === 'error' && (
@@ -74,7 +83,7 @@ export default function OrderForm({ product, onProductChange }) {
           {status.message}
         </p>
       )}
-      <p className="form-fine">Instant download after payment · Lifetime updates on the tracker</p>
+      <p className="form-fine">Waitlist only · No card checkout on this page</p>
     </form>
   )
 }

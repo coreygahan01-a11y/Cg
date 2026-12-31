@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { post } from '../lib/api'
+import HoneypotField from './HoneypotField.jsx'
 
 const plans = [
   { id: 'free', name: 'Free', note: 'Bi-weekly post' },
@@ -7,16 +8,18 @@ const plans = [
   { id: 'team', name: 'Team', note: '$99/mo' },
 ]
 
-export default function SubscribeForm() {
+export default function SubscribeForm({ disabled, disabledMessage }) {
   const [email, setEmail] = useState('')
   const [plan, setPlan] = useState('individual')
+  const [website, setWebsite] = useState('')
   const [status, setStatus] = useState({ state: 'idle' })
 
   async function handleSubmit(event) {
     event.preventDefault()
+    if (disabled) return
     setStatus({ state: 'loading' })
     try {
-      await post('/api/subscribe', { email, plan })
+      await post('/api/subscribe', { email, plan, website })
       setStatus({ state: 'done', plan })
       setEmail('')
     } catch (error) {
@@ -26,6 +29,7 @@ export default function SubscribeForm() {
 
   return (
     <form className="form" id="subscribe-form" onSubmit={handleSubmit} noValidate>
+      <HoneypotField value={website} onChange={setWebsite} />
       <div className="chip-row" role="radiogroup" aria-label="Subscription plan">
         {plans.map((p) => (
           <button
@@ -35,6 +39,7 @@ export default function SubscribeForm() {
             aria-checked={plan === p.id}
             className={`chip ${plan === p.id ? 'is-active' : ''}`}
             onClick={() => setPlan(p.id)}
+            disabled={disabled}
           >
             <span>{p.name}</span>
             <small>{p.note}</small>
@@ -51,19 +56,25 @@ export default function SubscribeForm() {
             autoComplete="email"
             placeholder="you@clinic.com"
             value={email}
+            disabled={disabled}
             onChange={(e) => setEmail(e.target.value)}
           />
         </label>
-        <button className="btn btn-primary" type="submit" disabled={status.state === 'loading'}>
+        <button className="btn btn-primary" type="submit" disabled={disabled || status.state === 'loading'}>
           {status.state === 'loading' ? 'Joining…' : 'Join the digest'}
         </button>
       </div>
 
+      {disabled && disabledMessage && (
+        <p className="form-status err" role="status">
+          {disabledMessage}
+        </p>
+      )}
       {status.state === 'done' && (
         <p className="form-status ok" role="status">
           {status.plan === 'free'
             ? 'You’re on the list — the next free edition lands Monday.'
-            : 'You’re on the list — we’ll email your secure checkout link to confirm the subscription.'}
+            : 'You’re on the list. We’ll follow up about the paid plan. No payment is taken on this page.'}
         </p>
       )}
       {status.state === 'error' && (

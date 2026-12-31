@@ -1,3 +1,5 @@
+import SubscribeForm from './SubscribeForm.jsx'
+
 const tiers = [
   {
     id: 'free',
@@ -40,7 +42,7 @@ const tiers = [
   },
 ]
 
-export default function Digest() {
+export default function Digest({ capture }) {
   return (
     <section className="section digest" id="digest">
       <div className="wrap">
@@ -73,9 +75,13 @@ export default function Digest() {
 
         <div className="signup-card">
           <div className="signup-copy">
-            <h3>Digest signup is off in this preview</h3>
-            <p>Plan descriptions and pricing are for review only.</p>
+            <h3>Start with the free edition</h3>
+            <p>Paid plans are captured as interest for now. No payment is taken on this page.</p>
           </div>
+          <SubscribeForm
+            disabled={!capture?.enabled}
+            disabledMessage={capture?.loading ? '' : capture?.message}
+          />
         </div>
       </div>
     </section>
