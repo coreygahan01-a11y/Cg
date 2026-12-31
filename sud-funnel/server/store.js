@@ -44,6 +44,19 @@ function missingStorageError() {
   return error
 }
 
+function supabaseHeaders(key, prefer) {
+  const headers = {
+    apikey: key,
+    'Content-Type': 'application/json',
+    Prefer: prefer,
+  }
+  // New secret keys (`sb_secret_...`) are not JWTs. PostgREST rejects them as
+  // Bearer tokens, so send those keys only on the `apikey` header. Legacy
+  // service_role JWTs still need both headers.
+  if (!key.startsWith('sb_')) headers.Authorization = `Bearer ${key}`
+  return headers
+}
+
 async function supabaseRequest(table, { method = 'POST', query = '', body, prefer = 'return=representation' } = {}) {
   const base = String(process.env.SUPABASE_URL || '').replace(/\/$/, '')
   const key = serviceKey()
@@ -51,12 +64,7 @@ async function supabaseRequest(table, { method = 'POST', query = '', body, prefe
 
   const response = await fetch(`${base}/rest/v1/${table}${query}`, {
     method,
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      'Content-Type': 'application/json',
-      Prefer: prefer,
-    },
+    headers: supabaseHeaders(key, prefer),
     body: body === undefined ? undefined : JSON.stringify(body),
   })
 

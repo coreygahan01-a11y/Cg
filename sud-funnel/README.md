@@ -25,12 +25,12 @@ The web dev server proxies `/api/*` to the API, so everything is one origin.
 | Method | Path | Body |
 | --- | --- | --- |
 | GET | `/api/health` | — |
-| POST | `/api/subscribe` | `{ email, plan: free\|individual\|team, website? }` |
-| POST | `/api/inquiries` | `{ name, email, company, service, budget, details, website? }` |
-| POST | `/api/orders` | `{ name, email, product: checklist\|tracker, website? }` |
+| POST | `/api/subscribe` | `{ email, plan: free\|individual\|team, hp_leave_blank? }` |
+| POST | `/api/inquiries` | `{ name, email, company, service, budget, details, hp_leave_blank? }` |
+| POST | `/api/orders` | `{ name, email, product: checklist\|tracker, hp_leave_blank? }` |
 
-`website` is a honeypot field. If it is filled, the API returns success and does
-not save the row.
+`hp_leave_blank` is a honeypot field. If it is filled, the API returns success
+and does not save the row.
 
 `GET /api/health` returns `{ ok: true, preview: false, submissions: true|false }`.
 When `submissions` is false, POST endpoints return 503 and the page tells the
@@ -52,7 +52,9 @@ Production and Preview:
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only service role key. Never expose this in the Vite app or prefix it with `VITE_`. |
 
 `SUPABASE_SECRET_KEY` is accepted as an alias for the newer Supabase secret key
-if that is what the project issues.
+if that is what the project issues. Legacy `service_role` JWTs are sent as both
+`apikey` and `Authorization: Bearer`. New `sb_secret_...` keys are sent only as
+`apikey`, because they are not JWTs.
 
 Do not set `SUD_FUNNEL_STORE=memory` in production. That flag is only for local
 tests.
@@ -160,7 +162,7 @@ repo's root `vercel.json`, which currently builds the SUD site.
 ## Abuse protection
 
 - Server-side validation of emails, enums, and field lengths
-- Hidden honeypot field (`website`)
+- Hidden honeypot field (`hp_leave_blank`)
 - Per-IP rate limit: 8 POSTs per 10 minutes (in-memory, per serverless instance).
   The limiter keys off the trusted client address. Caller-supplied
   `X-Forwarded-For` is ignored unless the process is running on Vercel.

@@ -55,7 +55,7 @@ function rateLimit(req, res, next) {
 }
 
 function honeypotTripped(body) {
-  return Boolean(text(body?.website, 300) || text(body?.company_url, 300))
+  return Boolean(text(body?.hp_leave_blank, 300) || text(body?.website, 300) || text(body?.company_url, 300))
 }
 
 function requireStorage(req, res, next) {

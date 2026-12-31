@@ -11,7 +11,7 @@ const plans = [
 export default function SubscribeForm({ disabled, disabledMessage }) {
   const [email, setEmail] = useState('')
   const [plan, setPlan] = useState('individual')
-  const [website, setWebsite] = useState('')
+  const [honeypot, setHoneypot] = useState('')
   const [status, setStatus] = useState({ state: 'idle' })
 
   async function handleSubmit(event) {
@@ -19,7 +19,7 @@ export default function SubscribeForm({ disabled, disabledMessage }) {
     if (disabled) return
     setStatus({ state: 'loading' })
     try {
-      await post('/api/subscribe', { email, plan, website })
+      await post('/api/subscribe', { email, plan, hp_leave_blank: honeypot })
       setStatus({ state: 'done', plan })
       setEmail('')
     } catch (error) {
@@ -29,7 +29,7 @@ export default function SubscribeForm({ disabled, disabledMessage }) {
 
   return (
     <form className="form" id="subscribe-form" onSubmit={handleSubmit} noValidate>
-      <HoneypotField value={website} onChange={setWebsite} />
+      <HoneypotField value={honeypot} onChange={setHoneypot} />
       <div className="chip-row" role="radiogroup" aria-label="Subscription plan">
         {plans.map((p) => (
           <button

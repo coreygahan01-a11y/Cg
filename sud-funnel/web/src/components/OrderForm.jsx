@@ -8,7 +8,11 @@ const products = [
 ]
 
 export default function OrderForm({ product, onProductChange, disabled, disabledMessage }) {
-  const [form, setForm] = useState({ name: '', email: '', website: '' })
+  const [form, setForm] = useState({ name: '', email: '', hp_leave_blank: '' })
+
+  function update(key, value) {
+    setForm((prev) => ({ ...prev, [key]: value }))
+  }
   const [status, setStatus] = useState({ state: 'idle' })
 
   async function handleSubmit(event) {
@@ -18,7 +22,7 @@ export default function OrderForm({ product, onProductChange, disabled, disabled
     try {
       await post('/api/orders', { ...form, product })
       setStatus({ state: 'done' })
-      setForm({ name: '', email: '', website: '' })
+      setForm({ name: '', email: '', hp_leave_blank: '' })
     } catch (error) {
       setStatus({ state: 'error', message: error.message })
     }
@@ -33,7 +37,7 @@ export default function OrderForm({ product, onProductChange, disabled, disabled
         Checkout is not open yet. Leave your name and email and we’ll write when the {selected.name} is
         ready. No payment is taken.
       </p>
-      <HoneypotField value={form.website} onChange={(value) => setForm({ ...form, website: value })} />
+      <HoneypotField value={form.hp_leave_blank} onChange={(value) => update('hp_leave_blank', value)} />
 
       <label className="field">
         <span className="field-label">Product</span>
@@ -49,7 +53,7 @@ export default function OrderForm({ product, onProductChange, disabled, disabled
       <div className="grid-2">
         <label className="field">
           <span className="field-label">Name</span>
-          <input required disabled={disabled} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Jordan Reyes" />
+          <input required disabled={disabled} value={form.name} onChange={(e) => update('name', e.target.value)} placeholder="Jordan Reyes" />
         </label>
         <label className="field">
           <span className="field-label">Email</span>
@@ -58,7 +62,7 @@ export default function OrderForm({ product, onProductChange, disabled, disabled
             required
             disabled={disabled}
             value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            onChange={(e) => update('email', e.target.value)}
             placeholder="you@clinic.com"
           />
         </label>

@@ -34,7 +34,7 @@ export default function InquiryForm({ disabled, disabledMessage }) {
     service: 'grant-review',
     budget: '',
     details: '',
-    website: '',
+    hp_leave_blank: '',
   })
   const [status, setStatus] = useState({ state: 'idle' })
 
@@ -49,7 +49,7 @@ export default function InquiryForm({ disabled, disabledMessage }) {
     try {
       await post('/api/inquiries', form)
       setStatus({ state: 'done' })
-      setForm({ name: '', email: '', company: '', service: 'grant-review', budget: '', details: '', website: '' })
+      setForm({ name: '', email: '', company: '', service: 'grant-review', budget: '', details: '', hp_leave_blank: '' })
     } catch (error) {
       setStatus({ state: 'error', message: error.message })
     }
@@ -59,7 +59,7 @@ export default function InquiryForm({ disabled, disabledMessage }) {
     <form className="form form-card" onSubmit={handleSubmit} id="inquiry-form" noValidate>
       <h3>Request a scoping call</h3>
       <p className="form-sub">Tell me what’s on the desk. You’ll hear back within one business day.</p>
-      <HoneypotField value={form.website} onChange={(value) => update('website', value)} />
+      <HoneypotField value={form.hp_leave_blank} onChange={(value) => update('hp_leave_blank', value)} />
 
       <div className="grid-2">
         <label className="field">

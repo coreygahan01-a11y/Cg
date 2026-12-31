@@ -144,7 +144,7 @@ describe('sud-funnel lead capture API', () => {
     const { status, data } = await request('/api/subscribe', {
       method: 'POST',
       ip: '203.0.113.16',
-      body: { email: 'bot@spam.test', plan: 'free', website: 'https://spam.test' },
+      body: { email: 'bot@spam.test', plan: 'free', hp_leave_blank: 'https://spam.test' },
     })
     assert.equal(status, 201)
     assert.equal(data.ok, true)

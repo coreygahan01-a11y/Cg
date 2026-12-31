@@ -1,10 +1,10 @@
 export default function HoneypotField({ value, onChange }) {
   return (
     <label className="hp-field" aria-hidden="true">
-      <span>Company website</span>
+      <span>Leave blank</span>
       <input
         type="text"
-        name="website"
+        name="hp_leave_blank"
         tabIndex={-1}
         autoComplete="off"
         value={value}

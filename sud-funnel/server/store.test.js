@@ -64,4 +64,28 @@ describe('Supabase store round-trip', () => {
     assert.equal(received[0].body.email, 'jordan@cro.example')
     assert.equal(received[0].body.company, 'Northstar CRO')
   })
+
+  it('sends a new Supabase secret key only on the apikey header', async () => {
+    const { port } = fake.address()
+    process.env.SUPABASE_URL = `http://127.0.0.1:${port}`
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'sb_secret_test_key'
+    delete process.env.SUD_FUNNEL_STORE
+    received.length = 0
+
+    delete require.cache[require.resolve('./store')]
+    const store = require('./store')
+
+    await store.saveInquiry({
+      name: 'Jordan Reyes',
+      email: 'jordan@cro.example',
+      company: 'Northstar CRO',
+      service: 'grant-review',
+      budget: '1.5k',
+      details: 'Need a grant narrative review.',
+    })
+
+    assert.equal(received.length, 1)
+    assert.equal(received[0].apikey, 'sb_secret_test_key')
+    assert.equal(received[0].authorization, undefined)
+  })
 })
